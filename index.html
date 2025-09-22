@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تم التهكير بنجاح</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(45deg, #FF0000 0%, #8B0000 50%, #000000 100%);
+            overflow: hidden;
+            height: 100vh;
+            position: relative;
+        }
+
+        .container {
+            width: 100vw;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+        }
+
+        .title {
+            color: white;
+            font-size: 3rem;
+            font-weight: bold;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+            margin-bottom: 30px;
+            animation: glow 2s ease-in-out infinite alternate;
+            z-index: 10;
+            position: relative;
+        }
+
+        @keyframes glow {
+            from {
+                text-shadow: 0 0 20px #fff, 0 0 30px #fff, 0 0 40px #667eea;
+            }
+            to {
+                text-shadow: 0 0 10px #fff, 0 0 20px #fff, 0 0 30px #667eea;
+            }
+        }
+
+        .video-container {
+            width: 80%;
+            max-width: 800px;
+            height: 60%;
+            position: relative;
+            border: 5px solid rgba(255,255,255,0.3);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+            background: #000;
+        }
+
+        .gif-video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 15px;
+        }
+
+        .floating-elements {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 5;
+        }
+
+        .floating-emoji {
+            position: absolute;
+            font-size: 2rem;
+            animation: float 6s ease-in-out infinite;
+            opacity: 0.7;
+        }
+
+        .floating-emoji:nth-child(1) {
+            top: 10%;
+            left: 10%;
+            animation-delay: 0s;
+        }
+
+        .floating-emoji:nth-child(2) {
+            top: 20%;
+            right: 15%;
+            animation-delay: 1s;
+        }
+
+        .floating-emoji:nth-child(3) {
+            bottom: 30%;
+            left: 20%;
+            animation-delay: 2s;
+        }
+
+        .floating-emoji:nth-child(4) {
+            bottom: 15%;
+            right: 10%;
+            animation-delay: 3s;
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0px) rotate(0deg);
+            }
+            50% {
+                transform: translateY(-20px) rotate(180deg);
+            }
+        }
+
+        .audio-controls {
+            position: absolute;
+            bottom: 20px;
+            right: 20px;
+            background: rgba(255,255,255,0.2);
+            padding: 10px 20px;
+            border-radius: 25px;
+            color: white;
+            font-weight: bold;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.3);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .audio-controls:hover {
+            background: rgba(255,255,255,0.3);
+            transform: scale(1.05);
+        }
+
+        .laugh-text {
+            color: white;
+            font-size: 2rem;
+            font-weight: bold;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.8);
+            margin: 20px 0;
+            animation: bounce 2s infinite;
+        }
+
+        .ip-display {
+            color: #ff4444;
+            font-size: 1.2rem;
+            font-weight: bold;
+            background: rgba(0,0,0,0.7);
+            padding: 10px 20px;
+            border-radius: 10px;
+            border: 2px solid #ff0000;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.8);
+            margin-top: 10px;
+            animation: glow-red 2s ease-in-out infinite alternate;
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% {
+                transform: translateY(0);
+            }
+            40% {
+                transform: translateY(-10px);
+            }
+            60% {
+                transform: translateY(-5px);
+            }
+        }
+
+        @keyframes glow-red {
+            from {
+                box-shadow: 0 0 5px #ff0000, 0 0 10px #ff0000, 0 0 15px #ff0000;
+            }
+            to {
+                box-shadow: 0 0 10px #ff0000, 0 0 20px #ff0000, 0 0 30px #ff0000;
+            }
+        }
+
+        .hidden-audio {
+            position: absolute;
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .warning-text {
+            position: absolute;
+            top: 10px;
+            left: 50%;
+            transform: translateX(-50%);
+            color: rgba(255,255,255,0.8);
+            font-size: 1rem;
+            background: rgba(0,0,0,0.5);
+            padding: 5px 15px;
+            border-radius: 15px;
+            z-index: 15;
+        }
+
+        /* منع التحكم في الفيديو */
+        .video-container::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: transparent;
+            z-index: 10;
+        }
+
+        /* تأثيرات إضافية */
+        .sparkle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: white;
+            border-radius: 50%;
+            animation: sparkle 3s linear infinite;
+        }
+
+        @keyframes sparkle {
+            0% {
+                opacity: 0;
+                transform: scale(0);
+            }
+            50% {
+                opacity: 1;
+                transform: scale(1);
+            }
+            100% {
+                opacity: 0;
+                transform: scale(0);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1 class="title">RedHack</h1>
+        
+
+        
+        <div class="video-container">
+            <iframe 
+                class="gif-video"
+                src="https://tenor.com/embed/26246178"
+                frameborder="0" 
+                allowfullscreen
+                autoplay
+                loop
+                muted="false">
+            </iframe>
+        </div>
+
+        <div class="laugh-text">
+            تم تهكيرك من ريد هاك 
+        </div>
+
+        <div class="ip-display" id="ipDisplay">
+            جاري تحميل معلومات موقعك...
+        </div>
+
+
+
+
+
+        <!-- محاولة تشغيل الصوت -->
+        <audio class="hidden-audio" id="backgroundMusic" autoplay loop preload="auto">
+            <source src="M12.MP3" type="audio/mpeg">
+            <source src="./M12.MP3" type="audio/mpeg">
+            <!-- مسارات بديلة للصوت -->
+            <source src="assets/M12.MP3" type="audio/mpeg">
+            <source src="audio/M12.MP3" type="audio/mpeg">
+        </audio>
+    </div>
+
+    <!-- تأثيرات الشرر -->
+    <div class="sparkle" style="top: 20%; left: 30%; animation-delay: 0s;"></div>
+    <div class="sparkle" style="top: 60%; right: 25%; animation-delay: 1s;"></div>
+    <div class="sparkle" style="bottom: 40%; left: 15%; animation-delay: 2s;"></div>
+
+    <script>
+        let audioPlaying = true;
+        const audio = document.getElementById('backgroundMusic');
+        
+        // محاولة تشغيل الصوت عند تحميل الصفحة
+        window.addEventListener('load', function() {
+            audio.volume = 0.7;
+            
+            // محاولة تشغيل تلقائي
+            const playPromise = audio.play();
+            if (playPromise !== undefined) {
+                playPromise.then(() => {
+                    console.log('الصوت يعمل تلقائياً');
+                }).catch(error => {
+                    console.log('التشغيل التلقائي محجوب، جاري المحاولة عند التفاعل');
+                });
+            }
+        });
+
+        // تشغيل الصوت عند أي تفاعل
+        function playAudioOnInteraction() {
+            if (audio.paused) {
+                audio.play().catch(e => console.log('خطأ في تشغيل الصوت:', e));
+            }
+        }
+
+        // إضافة مستمعين للأحداث
+        document.addEventListener('click', playAudioOnInteraction);
+        document.addEventListener('keydown', playAudioOnInteraction);
+        document.addEventListener('touchstart', playAudioOnInteraction);
+
+        function toggleAudioInfo() {
+            // إزالة هذه الوظيفة لأن الزر تم حذفه
+            
+            // التأكد من استمرار تشغيل الصوت
+            if (audio.paused) {
+                audio.play();
+            }
+        }
+
+        // منع إيقاف الصوت
+        audio.addEventListener('pause', function() {
+            setTimeout(() => {
+                audio.play();
+            }, 100);
+        });
+
+        // منع النقر الأيمن
+        document.addEventListener('contextmenu', function(e) {
+            e.preventDefault();
+            return false;
+        });
+
+        // منع اختصارات لوحة المفاتيح
+        document.addEventListener('keydown', function(e) {
+            // منع F12, Ctrl+Shift+I, Ctrl+U
+            if (e.key === 'F12' || 
+                (e.ctrlKey && e.shiftKey && e.key === 'I') ||
+                (e.ctrlKey && e.key === 'u')) {
+                e.preventDefault();
+                return false;
+            }
+        });
+
+        // إضافة المزيد من تأثيرات الشرر بشكل عشوائي
+        function createSparkle() {
+            const sparkle = document.createElement('div');
+            sparkle.className = 'sparkle';
+            sparkle.style.left = Math.random() * 100 + '%';
+            sparkle.style.top = Math.random() * 100 + '%';
+            sparkle.style.animationDelay = Math.random() * 3 + 's';
+            document.body.appendChild(sparkle);
+            
+            setTimeout(() => {
+                sparkle.remove();
+            }, 3000);
+        }
+
+        // إنشاء شرارات جديدة كل ثانيتين
+        setInterval(createSparkle, 2000);
+
+        // رسالة ترحيب
+        setTimeout(() => {
+            console.log('سري ليش دخلت اضغط f12 ياملقوف');
+        }, 1000);
+
+        // الحصول على IP ومعلومات الدولة
+        async function getUserIP() {
+            try {
+                // أول محاولة: ipinfo.io (بدون API key)
+                const response1 = await fetch('https://ipinfo.io/json?token=');
+                const data1 = await response1.json();
+                
+                if (data1.country) {
+                    const flag = getCountryFlag(data1.country);
+                    const countryName = getCountryName(data1.country);
+                    document.getElementById('ipDisplay').innerHTML = 
+                        `${flag}  ${countryName}<br>: ${data1.ip}`;
+                    return;
+                }
+            } catch (error1) {
+                console.log('فشل ipinfo.io:', error1);
+            }
+
+            try {
+                // ثاني محاولة: ip-api.com
+                const response2 = await fetch('https://ip-api.com/json/');
+                const data2 = await response2.json();
+                
+                if (data2.status === 'success' && data2.countryCode) {
+                    const flag = getCountryFlag(data2.countryCode);
+                    document.getElementById('ipDisplay').innerHTML = 
+                        `${flag} دولتك: ${data2.country}<br>المدينة: ${data2.city}<br>عنوان IP: ${data2.query}`;
+                    return;
+                }
+            } catch (error2) {
+                console.log('فشل ip-api.com:', error2);
+            }
+
+            try {
+                // ثالث محاولة: freegeoip.app
+                const response3 = await fetch('https://freegeoip.app/json/');
+                const data3 = await response3.json();
+                
+                if (data3.country_code) {
+                    const flag = getCountryFlag(data3.country_code);
+                    document.getElementById('ipDisplay').innerHTML = 
+                        `${flag} دولتك: ${data3.country_name}<br>المدينة: ${data3.city}<br>عنوان IP: ${data3.ip}`;
+                    return;
+                }
+            } catch (error3) {
+                console.log('فشل freegeoip.app:', error3);
+            }
+
+            try {
+                // رابع محاولة: ipapi.co
+                const response4 = await fetch('https://ipapi.co/json/');
+                const data4 = await response4.json();
+                
+                if (data4.country_code) {
+                    const flag = getCountryFlag(data4.country_code);
+                    document.getElementById('ipDisplay').innerHTML = 
+                        `${flag} دولتك: ${data4.country_name}<br>عنوان IP: ${data4.ip}`;
+                    return;
+                }
+            } catch (error4) {
+                console.log('فشل ipapi.co:', error4);
+            }
+
+            // محاولة أخيرة مع تأخير
+            setTimeout(async () => {
+                try {
+                    // استخدام خدمة بسيطة
+                    const response = await fetch('https://httpbin.org/ip');
+                    const data = await response.json();
+                    const ip = data.origin;
+                    
+                    // تجربة تخمين الدولة من خلال IP
+                    const geoResponse = await fetch(`https://ip-api.com/json/${ip}`);
+                    const geoData = await geoResponse.json();
+                    
+                    if (geoData.status === 'success') {
+                        const flag = getCountryFlag(geoData.countryCode);
+                        document.getElementById('ipDisplay').innerHTML = 
+                            `${flag} دولتك: ${geoData.country}<br>عنوان IP: ${ip}`;
+                    } else {
+                        document.getElementById('ipDisplay').innerHTML = 
+                            `🌍 عنوان IP الخاص بك: ${ip}<br>⚠️ لا يمكن تحديد الدولة`;
+                    }
+                } catch (finalError) {
+                    document.getElementById('ipDisplay').innerHTML = 
+                        '❌ لا يمكن الحصول على معلومات موقعك';
+                }
+            }, 2000);
+        }
+
+        // دالة للحصول على اسم الدولة من الكود
+        function getCountryName(countryCode) {
+            const countries = {
+                'SA': 'السعودية',
+                'AE': 'الإمارات العربية المتحدة',
+                'EG': 'مصر',
+                'JO': 'الأردن',
+                'LB': 'لبنان',
+                'SY': 'سوريا',
+                'IQ': 'العراق',
+                'KW': 'الكويت',
+                'QA': 'قطر',
+                'BH': 'البحرين',
+                'OM': 'عمان',
+                'YE': 'اليمن',
+                'MA': 'المغرب',
+                'DZ': 'الجزائر',
+                'TN': 'تونس',
+                'LY': 'ليبيا',
+                'SD': 'السودان',
+                'US': 'الولايات المتحدة',
+                'GB': 'المملكة المتحدة',
+                'DE': 'ألمانيا',
+                'FR': 'فرنسا',
+                'CA': 'كندا',
+                'AU': 'أستراليا',
+                'IN': 'الهند',
+                'CN': 'الصين',
+                'JP': 'اليابان',
+                'KR': 'كوريا الجنوبية',
+                'TR': 'تركيا',
+                'RU': 'روسيا',
+                'BR': 'البرازيل',
+                'IT': 'إيطاليا',
+                'ES': 'إسبانيا',
+                'NL': 'هولندا',
+                'PK': 'باكستان'
+            };
+            
+            return countries[countryCode] || countryCode;
+        }
+
+        // دالة للحصول على علم الدولة
+        function getCountryFlag(countryCode) {
+            const flags = {
+                'SA': '🇸🇦', // السعودية
+                'AE': '🇦🇪', // الإمارات
+                'EG': '🇪🇬', // مصر
+                'JO': '🇯🇴', // الأردن
+                'LB': '🇱🇧', // لبنان
+                'SY': '🇸🇾', // سوريا
+                'IQ': '🇮🇶', // العراق
+                'KW': '🇰🇼', // الكويت
+                'QA': '🇶🇦', // قطر
+                'BH': '🇧🇭', // البحرين
+                'OM': '🇴🇲', // عمان
+                'YE': '🇾🇪', // اليمن
+                'MA': '🇲🇦', // المغرب
+                'DZ': '🇩🇿', // الجزائر
+                'TN': '🇹🇳', // تونس
+                'LY': '🇱🇾', // ليبيا
+                'SD': '🇸🇩', // السودان
+                'US': '🇺🇸', // أمريكا
+                'GB': '🇬🇧', // بريطانيا
+                'DE': '🇩🇪', // ألمانيا
+                'FR': '🇫🇷', // فرنسا
+                'CA': '🇨🇦', // كندا
+                'AU': '🇦🇺', // أستراليا
+                'IN': '🇮🇳', // الهند
+                'CN': '🇨🇳', // الصين
+                'JP': '🇯🇵', // اليابان
+                'KR': '🇰🇷', // كوريا الجنوبية
+                'TR': '🇹🇷', // تركيا
+                'RU': '🇷🇺', // روسيا
+                'BR': '🇧🇷', // البرازيل
+                'IT': '🇮🇹', // إيطاليا
+                'ES': '🇪🇸', // إسبانيا
+                'NL': '🇳🇱', // هولندا
+                'PK': '🇵🇰', // باكستان
+                'BD': '🇧🇩', // بنغلاديش
+                'NG': '🇳🇬', // نيجيريا
+                'ID': '🇮🇩', // إندونيسيا
+                'MY': '🇲🇾', // ماليزيا
+                'TH': '🇹🇭', // تايلاند
+                'VN': '🇻🇳', // فيتنام
+                'PH': '🇵🇭', // الفلبين
+                'SG': '🇸🇬', // سنغافورة
+                'IR': '🇮🇷', // إيران
+                'AF': '🇦🇫', // أفغانستان
+                'PL': '🇵🇱', // بولندا
+                'UA': '🇺🇦', // أوكرانيا
+                'ZA': '🇿🇦', // جنوب أفريقيا
+                'KE': '🇰🇪', // كينيا
+                'GH': '🇬🇭', // غانا
+                'ET': '🇪🇹', // إثيوبيا
+                'MX': '🇲🇽', // المكسيك
+                'AR': '🇦🇷', // الأرجنتين
+                'CL': '🇨🇱', // تشيلي
+                'PE': '🇵🇪', // بيرو
+                'CO': '🇨🇴', // كولومبيا
+                'VE': '🇻🇪', // فنزويلا
+            };
+            
+            return flags[countryCode] || '🌍';
+        }
+
+        // تشغيل دالة الحصول على IP عند تحميل الصفحة
+        window.addEventListener('load', getUserIP);
+    </script>
+</body>
+</html>
